@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aquarkgn.github.io/dsh-plugin-agy-acp/sitemap.xml
