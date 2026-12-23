@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dsh-plugin-agy-acp — Cockpit Tools 多账号接入 DeepSeek Harness 独立管理</title>
+  <meta name="description" content="主动扫描 Cockpit Tools 中的 Google Antigravity 多账号接入 DeepSeek Harness 独立管理：零重复登录、额度 100% 同步、主账号物理隔离，复用官方 agy acp --stdio 与 cockpit-cli-bundled。">
+  <meta property="og:title" content="dsh-plugin-agy-acp — Cockpit Tools 多账号接入 DeepSeek Harness">
+  <meta property="og:description" content="零重复登录、额度一致、主账号物理隔离的 DeepSeek Harness 多账号 Antigravity 适配器插件。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aquarkgn.github.io/dsh-plugin-agy-acp/">
+  <meta property="og:image" content="https://aquarkgn.github.io/dsh-plugin-agy-acp/assets/02-dsh-cockpit-import.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span class="brand-name">dsh-plugin-agy-acp</span>
+        <span class="brand-tag" id="nav-version">v0.2.0</span>
+      </a>
+      <nav class="nav">
+        <a href="#workflow">核心流程</a>
+        <a href="#features">隔离保障</a>
+        <a href="#stats">安装数据</a>
+        <a href="#faq">常见问题</a>
+        <a class="nav-cta" href="https://github.com/aquarkgn/dsh-plugin-agy-acp" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge-row">
+            <span class="pill pill-green">零重复登录</span>
+            <span class="pill pill-blue">主账号物理隔离</span>
+            <span class="pill pill-slate">MIT 开源</span>
+          </div>
+          <h1>把 Cockpit Tools 多账号<br>直接接入 DeepSeek Harness 独立管理</h1>
+          <p class="hero-sub">
+            复用官方 <code>agy acp --stdio</code> 与 <code>cockpit-cli-bundled</code>，自动扫描本地隔离目录，额度进度、套餐标签与模型选择器实时联动，不修改宿主默认账号与系统钥匙串。
+          </p>
+
+          <div class="install-box">
+            <div class="install-header">
+              <span>一键安装（macOS / Linux）</span>
+              <span class="install-hint">自动校验 SHA-256 · 零外部后端</span>
+            </div>
+            <div class="install-cmd-row">
+              <code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/aquarkgn/dsh-plugin-agy-acp/main/install.sh | bash</code>
+              <button type="button" class="btn-copy" id="copy-install-btn" aria-label="复制安装命令">复制</button>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/aquarkgn/dsh-plugin-agy-acp/releases/latest" target="_blank" rel="noopener">下载最新 Release</a>
+            <a class="btn btn-secondary" href="https://github.com/aquarkgn/dsh-plugin-agy-acp/tree/stats-archive" target="_blank" rel="noopener">查看 stats-archive 看板</a>
+          </div>
+        </div>
+
+        <div class="hero-preview">
+          <button type="button" class="preview-frame" data-lightbox-src="assets/02-dsh-cockpit-import.jpg" data-lightbox-alt="DeepSeek Harness 中主动扫描导入 Cockpit Tools 账号">
+            <img src="assets/02-dsh-cockpit-import.jpg" alt="DeepSeek Harness 中主动扫描导入 Cockpit Tools 账号" loading="eager">
+            <span class="preview-caption">点击查看大图 · 主动扫描导入工作台</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>3 步完成多账号联动与独立调用</h2>
+          <p>保留 Cockpit Tools 原有账号池与隔离目录，在 DeepSeek Harness 内即开即用。</p>
+        </div>
+
+        <div class="workflow-layout">
+          <div class="step-tabs" role="tablist" aria-label="三步联动演示">
+            <button type="button" class="step-tab active" role="tab" aria-selected="true"
+              data-step="0"
+              data-img="assets/01-cockpit-accounts.jpg"
+              data-title="第 1 步：Cockpit Tools 多账号池"
+              data-desc="集中管理多套 Google Antigravity 账号（ULTRA 5X / PRO 等套餐），实时掌握 5h 与 Weekly 额度、重置倒计时与单账号代理状态。">
+              <span class="step-num">01</span>
+              <span class="step-meta">
+                <strong>Cockpit Tools 多账号池</strong>
+                <span>统一托管账号、套餐与 5h / Weekly 实时额度</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-tab" role="tab" aria-selected="false"
+              data-step="1"
+              data-img="assets/02-dsh-cockpit-import.jpg"
+              data-title="第 2 步：主动扫描导入 DSH 独立管理"
+              data-desc="在 DeepSeek Harness 的 Antigravity 工作台点击「从 Cockpit 导入」，调用官方 CLI 扫描本地隔离目录：零复制凭据、免登录就绪，宿主主账号自动识别并物理保护。">
+              <span class="step-num">02</span>
+              <span class="step-meta">
+                <strong>主动扫描导入至 DeepSeek Harness</strong>
+                <span>零复制凭据 · 宿主主账号物理保护 · 一键同步额度</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-tab" role="tab" aria-selected="false"
+              data-step="2"
+              data-img="assets/03-dsh-model-picker.png"
+              data-title="第 3 步：模型选择器按账号独立分组调用"
+              data-desc="启用或编辑代理后热更新至聊天输入框的模型选择器，按 Antigravity PRO 账号独立分组展示 Gemini Helium、Gemini Hydrogen 等可用模型，随选随用、互不覆盖。">
+              <span class="step-num">03</span>
+              <span class="step-meta">
+                <strong>按账号独立分组调用模型</strong>
+                <span>热更新零重启 · 多账号并发对话互不干扰</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="step-stage">
+            <button type="button" class="stage-img-btn" id="stage-lightbox-trigger" data-lightbox-src="assets/01-cockpit-accounts.jpg" data-lightbox-alt="第 1 步：Cockpit Tools 多账号池">
+              <img id="stage-img" src="assets/01-cockpit-accounts.jpg" alt="第 1 步：Cockpit Tools 多账号池">
+            </button>
+            <div class="stage-caption">
+              <h3 id="stage-title">第 1 步：Cockpit Tools 多账号池</h3>
+              <p id="stage-desc">集中管理多套 Google Antigravity 账号（ULTRA 5X / PRO 等套餐），实时掌握 5h 与 Weekly 额度、重置倒计时与单账号代理状态。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>核心能力与安全隔离边界</h2>
+          <p>严格遵循官方协议与零密钥存储原则，不触碰宿主默认账号与系统钥匙串。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card">
+            <h3>独立 HOME 与专属钥匙串</h3>
+            <p>每个账号以独立 <code>HOME</code> 与 <code>agy-profile.keychain</code> 启动 <code>agy acp --stdio</code>，强制开启纯文件存储模式，绝不改动系统 <code>login.keychain-db</code>。</p>
+          </article>
+          <article class="card">
+            <h3>Cockpit CLI 零解密直连</h3>
+            <p>仅调用官方 <code>cockpit-cli-bundled</code> 的健康检查、账号列表与额度接口，不读取也不解密 Cockpit 密文凭据文件。</p>
+          </article>
+          <article class="card">
+            <h3>三层主账号防串号护栏</h3>
+            <p>在 <code>state-store.js</code>、<code>http-api.js</code> 与 <code>index.js</code> 校验隔离目录邮箱，发现缺凭据、冲突或与宿主同邮箱立即拦截启用。</p>
+          </article>
+          <article class="card">
+            <h3>零重启热更新模型选择器</h3>
+            <p>导入、启停或修改代理后通过 Cordis <code>replace()</code> 热刷新模型分组，不阻塞 DSH 启动。</p>
+          </article>
+          <article class="card">
+            <h3>单账号 HTTP/HTTPS 代理隔离</h3>
+            <p>代理仅注入对应账号的子进程环境变量，同时清除继承的 <code>ALL_PROXY</code> / <code>all_proxy</code>，互不影响。</p>
+          </article>
+          <article class="card">
+            <h3>本地回环 MCP 工具桥接</h3>
+            <p>内置仅监听 <code>127.0.0.1:0</code> 的临时 HTTP MCP 服务，禁用原生 <code>agy</code> 副作用回调，工具审批统一交由 DSH 管控。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>发布与安装数据检测（纯 GitHub 原生）</h2>
+          <p>参考 OhMySkills 统计架构，由 <code>stats-archive</code> 分支每日归档 Releases 安装包下载量与 14 天 Traffic 趋势，零外部服务器、零用户遥测。</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">最新版本</span>
+            <strong class="stat-value" id="stat-version">--</strong>
+            <span class="stat-note" id="stat-published">等待首个 Release 或读取中</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">安装包累计下载</span>
+            <strong class="stat-value" id="stat-downloads">0</strong>
+            <span class="stat-note">不含 SHA256SUMS 等元数据</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">GitHub Stars</span>
+            <strong class="stat-value" id="stat-stars">0</strong>
+            <span class="stat-note" id="stat-forks">Forks: 0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">14 天仓库访问 / 克隆</span>
+            <strong class="stat-value" id="stat-traffic">--</strong>
+            <span class="stat-note" id="stat-source">数据来源：stats-archive / GitHub API</span>
+          </div>
+        </div>
+
+        <div class="stats-footer">
+          <a class="link-arrow" href="https://github.com/aquarkgn/dsh-plugin-agy-acp/tree/stats-archive" target="_blank" rel="noopener">查看完整 stats-archive 归档报告 →</a>
+          <a class="link-arrow" href="https://raw.githubusercontent.com/aquarkgn/dsh-plugin-agy-acp/stats-archive/latest.json" target="_blank" rel="noopener">打开 latest.json 原始数据 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>没有安装 Cockpit Tools 可以用吗？</summary>
+            <p>推荐配合 Cockpit Tools 使用以实现零重复登录和额度一致；核心环境依赖 DeepSeek Harness Desktop &gt;= 0.2.0-0、Node.js &gt;= 22 与官方 <code>agy</code> CLI。</p>
+          </details>
+          <details>
+            <summary>插件会保存我的 Google Token 或密码吗？</summary>
+            <p>不会。<code>~/.dsh/agy-acp/state.json</code>（权限 <code>0600</code>）仅保存账号 ID、隔离目录路径、套餐标签与额度缓存，绝不存储或打印 <code>access_token</code>、<code>refresh_token</code> 或 <code>id_token</code>。</p>
+          </details>
+          <details>
+            <summary>一键安装是如何统计下载数据的？</summary>
+            <p><code>install.sh</code> 直接从 GitHub Releases 下载安装包，下载次数自动计入 GitHub 原生 <code>download_count</code>，不会向任何第三方后端发送遥测请求。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>dsh-plugin-agy-acp</strong> · MIT License · 与 Google、DeepSeek 或 Cockpit Tools 官方无隶属关系。</p>
+      <div class="footer-links">
+        <a href="https://github.com/aquarkgn/dsh-plugin-agy-acp" target="_blank" rel="noopener">源码仓库</a>
+        <a href="https://github.com/aquarkgn/dsh-plugin-agy-acp/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/aquarkgn/dsh-plugin-agy-acp/tree/stats-archive" target="_blank" rel="noopener">统计看板</a>
+        <a href="https://github.com/aquarkgn/dsh-plugin-agy-acp/issues" target="_blank" rel="noopener">反馈问题</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭大图">×</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

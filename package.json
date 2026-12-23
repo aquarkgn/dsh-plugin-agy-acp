@@ -16,7 +16,7 @@
     "type": "git",
     "url": "https://github.com/aquarkgn/dsh-plugin-agy-acp.git"
   },
-  "homepage": "https://github.com/aquarkgn/dsh-plugin-agy-acp#readme",
+  "homepage": "https://aquarkgn.github.io/dsh-plugin-agy-acp/",
   "bugs": {
     "url": "https://github.com/aquarkgn/dsh-plugin-agy-acp/issues"
   },
@@ -54,6 +54,9 @@
     "@deepseek-ai/schemastery": "~3.18.5"
   },
   "scripts": {
-    "test": "node test/verify.mjs"
+    "test": "node test/verify.mjs",
+    "build:release": "node scripts/build-release.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "stats:archive": "node scripts/archive-github-stats.mjs"
   }
 }

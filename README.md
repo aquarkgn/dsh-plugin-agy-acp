@@ -1,6 +1,41 @@
 # dsh-plugin-agy-acp
 
-DeepSeek Harness（DSH）的多账号隔离 Google Antigravity CLI（`agy acp --stdio`）适配器插件，并提供与官方 Cockpit Tools CLI 联动的可视化账号工作台。
+> **把 Cockpit Tools 中的多账号直接扫描接入 DeepSeek Harness 独立管理。**  
+> 零重复登录、额度 100% 同步、主账号物理隔离，复用官方 `agy acp --stdio` 与 `cockpit-cli-bundled`，开源 MIT。
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Latest Release](https://img.shields.io/github/v/release/aquarkgn/dsh-plugin-agy-acp?label=Release&color=3b82f6)](https://github.com/aquarkgn/dsh-plugin-agy-acp/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/aquarkgn/dsh-plugin-agy-acp/total?label=Downloads&color=10b981)](https://github.com/aquarkgn/dsh-plugin-agy-acp/releases)
+[![Pages](https://img.shields.io/badge/Website-GitHub%20Pages-6366f1)](https://aquarkgn.github.io/dsh-plugin-agy-acp/)
+[![Stats Archive](https://img.shields.io/badge/Stats-stats--archive-0ea5e9)](https://github.com/aquarkgn/dsh-plugin-agy-acp/tree/stats-archive)
+
+### 一键安装（macOS / Linux）
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/aquarkgn/dsh-plugin-agy-acp/main/install.sh | bash
+```
+
+> 自动拉取最新 GitHub Release 压缩包、校验 `SHA256SUMS.txt`、安装至 `~/.dsh/plugins/dsh-plugin-agy-acp` 并自动调用 `dsh plugin --profile desktop add` 注册插件。如希望从源码安装，见下方[安装与启用](#安装与启用)。
+
+## 功能演示：3 步从 Cockpit Tools 接入 DeepSeek Harness
+
+### 第 1 步：Cockpit Tools 多账号池统一托管
+
+在 Cockpit Tools 中集中查看多套 Google Antigravity 账号（支持 ULTRA 5X / PRO 等套餐）的 5h 与 Weekly 实时额度状态，无需在终端反复切号。
+
+![Cockpit Tools 多账号池与额度状态](docs/assets/01-cockpit-accounts.jpg)
+
+### 第 2 步：主动扫描导入至 DeepSeek Harness 独立管理
+
+在 DSH 左侧栏打开 **Antigravity** 工作台，点击 **从 Cockpit 导入** 即可通过官方 `cockpit-cli-bundled` 主动扫描本地账号与隔离目录：零复制凭据、免登录就绪、宿主主账号自动识别并物理保护。
+
+![DeepSeek Harness 中主动扫描导入 Cockpit Tools 账号](docs/assets/02-dsh-cockpit-import.jpg)
+
+### 第 3 步：模型选择器按账号独立分组调用
+
+导入并启用后，热更新至 DSH 聊天输入框的模型选择器，按 `Antigravity PRO` 等账号独立分组展示 `Gemini Helium`、`Gemini Hydrogen` 等可用模型，随选随用、互不干扰。
+
+![DeepSeek Harness 模型选择器按账号分组调用](docs/assets/03-dsh-model-picker.png)
 
 ## 项目定位
 
@@ -150,6 +185,17 @@ node test/verify.mjs --live
 | 账号卡片提示 `隔离目录邮箱冲突` | 该隔离目录下的 `antigravity-oauth-token` 与预期邮箱不符 | 保持停用以防串号，先恢复该隔离目录的正确凭据后再点 `同步 Cockpit 状态` |
 | macOS 弹窗提示找不到钥匙串 | 隔离目录缺少独立钥匙串 | 通过插件触发 `检测 ACP` 或重启 DSH，插件会自动初始化隔离钥匙串并启用纯文件存储模式 |
 | 对话报错但额度正常 | `agy` 子进程代理配置异常或网络不通 | 在卡片 `编辑` 中检查单账号 HTTP/HTTPS 代理地址 |
+
+## 发布与数据统计
+
+本项目采用纯 GitHub 原生零后端架构，参考 `OhMySkills` 的多分支自动化实践：
+
+| 分支 / 通道 | 作用 | 更新机制 |
+| :--- | :--- | :--- |
+| `main` | 插件源码、推广首页 `README.md`、官网源码 `site/` 与安装脚本 `install.sh` | 人工开发与推送 |
+| `gh-pages` | 独立推广官网静态页面（[访问官网](https://aquarkgn.github.io/dsh-plugin-agy-acp/)） | `.github/workflows/pages.yml` 在 `site/`、`docs/assets/` 变更或发版时自动构建推送 |
+| `stats-archive` | 安装与流量统计归档分支（[查看看板](https://github.com/aquarkgn/dsh-plugin-agy-acp/tree/stats-archive)） | `.github/workflows/stats-archive.yml` 每日 UTC 00:05 归档 Stars、Forks、Release 安装包下载量与 14 天 Traffic 数据 |
+| GitHub Releases | 分发压缩包 `dsh-plugin-agy-acp-v<ver>.tar.gz` 与 `SHA256SUMS.txt` | `.github/workflows/release.yml` 监听 `v*` 标签，先执行 `npm test`，再打包校验并发布 |
 
 ## 协议与免责声明
 

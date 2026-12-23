@@ -1,0 +1,60 @@
+name: Archive GitHub Stats
+
+on:
+  schedule:
+    # 每天 UTC 00:05（北京时间 08:05）归档前一日统计快照
+    - cron: '5 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main for archiving script
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Prepare stats-archive branch workspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf .stats-archive
+          if git ls-remote --exit-code --heads origin stats-archive >/dev/null 2>&1; then
+            git fetch origin stats-archive
+            git worktree add -B stats-archive .stats-archive origin/stats-archive
+          else
+            EMPTY_TREE="$(git mktree < /dev/null)"
+            INIT_COMMIT="$(git commit-tree "$EMPTY_TREE" -m "chore(stats): 初始化统计归档分支")"
+            git branch -f stats-archive "$INIT_COMMIT"
+            git worktree add .stats-archive stats-archive
+          fi
+
+      - name: Fetch and archive GitHub stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          ARCHIVE_DIR: .stats-archive
+        run: node scripts/archive-github-stats.mjs
+
+      - name: Commit and push archive snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd .stats-archive
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No stats changes to commit."
+            exit 0
+          fi
+          DATE_STR="$(date -u +%Y-%m-%d)"
+          git commit -m "chore(stats): 归档 ${DATE_STR} 统计快照"
+          git push -u origin stats-archive
