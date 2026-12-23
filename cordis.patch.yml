@@ -1,0 +1,10 @@
+# Multi-account isolated Google Antigravity CLI (agy acp) bundle for DeepSeek Harness.
+# Accounts are imported directly from Cockpit Tools via the plugin's visual workbench
+# and persisted to ~/.dsh/agy-acp/state.json with zero plaintext token storage.
+- insert:
+    - id: llm-agy-acp
+      name: dsh-plugin-agy-acp
+      config:
+        idleTimeoutMs: 900000
+        requestTimeoutMs: 300000
+        accounts: []
