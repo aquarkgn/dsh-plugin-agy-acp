@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "repo": "aquarkgn/dsh-plugin-agy-acp",
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T08:02:46.207Z",
+  "repo_metrics": {
+    "stars": 1,
+    "forks": 0,
+    "watchers": 0,
+    "open_issues": 0
+  },
+  "delta": {
+    "stars": 0,
+    "forks": 0,
+    "installer_downloads": 0
+  },
+  "downloads": {
+    "release_count": 1,
+    "installer_downloads": 0,
+    "metadata_downloads": 0,
+    "by_product": {
+      "dsh-plugin": 0,
+      "other": 0
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "published_at": "2026-12-23T08:02:02Z",
+        "prerelease": false,
+        "installer_downloads": 0,
+        "metadata_downloads": 0,
+        "assets": [
+          {
+            "name": "dsh-plugin-agy-acp-v0.2.0.tar.gz",
+            "kind": "installer",
+            "product": "dsh-plugin",
+            "download_count": 0
+          },
+          {
+            "name": "release-manifest.json",
+            "kind": "metadata",
+            "product": "metadata",
+            "download_count": 0
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "kind": "metadata",
+            "product": "metadata",
+            "download_count": 0
+          }
+        ]
+      }
+    ]
+  },
+  "traffic": {
+    "available": false,
+    "reason": "requires_stats_token_pat",
+    "status": 403
+  }
+}
