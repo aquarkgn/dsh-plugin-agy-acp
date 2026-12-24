@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repo": "aquarkgn/dsh-plugin-agy-acp",
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T08:18:33.050Z",
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T05:42:34.793Z",
   "repo_metrics": {
     "stars": 1,
     "forks": 0,
@@ -12,7 +12,7 @@
   "delta": {
     "stars": 0,
     "forks": 0,
-    "installer_downloads": 1
+    "installer_downloads": 0
   },
   "downloads": {
     "release_count": 1,
