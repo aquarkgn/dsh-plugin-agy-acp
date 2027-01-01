@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repo": "aquarkgn/dsh-plugin-agy-acp",
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T05:52:14.180Z",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T06:16:34.475Z",
   "repo_metrics": {
     "stars": 1,
     "forks": 0,
@@ -56,8 +56,8 @@
     "available": true,
     "views_14d": 5,
     "uniques_14d": 1,
-    "clones_14d": 121,
-    "clone_uniques_14d": 67,
+    "clones_14d": 135,
+    "clone_uniques_14d": 74,
     "top_referrers": [
       {
         "referrer": "github.com",
